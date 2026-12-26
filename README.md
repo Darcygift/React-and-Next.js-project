@@ -34,6 +34,8 @@ StudyNest is a student learning web application built with **Next.js (App Router
 
 ## How to Install and Run Locally
 
+The application runs locally and does not depend on a deployed website or Vercel URL.
+
 1. Clone this repository:
    ```bash
    git clone https://github.com/Darcygift/React-and-Next.js-project.git
