@@ -1,16 +1,52 @@
-# React + Vite
+# StudyNest — Smart School Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A fast, focused learning web app built with **React 19** and **Vite 8**. Practice across 8 subjects with instant feedback, keyboard shortcuts, mastery tracking, daily goals, streaks, and dark mode.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **8 Subjects & 40 Practice Questions:** Blockchain, Flutter, NoSQL, Physics, Mathematics, Science, English, and Social Studies — 5 questions each with explanations.
+- **Interactive Quiz Flow:** Progress bar, keyboard shortcuts (`1`–`4` to select, `Enter` to check/advance), instant feedback, question-by-question review, and **Retry missed** mode.
+- **Real Progress Tracking:** Persistent per-subject best scores, attempt counts, accuracy, recent session history, daily goal counter, and active day streaks saved in `localStorage`.
+- **Search, Filter & Sort:** Quickly filter subjects by category (`Technology`, `STEM`, `Humanities`), search by topic, or sort by mastery or name.
+- **Profile & Theme Controls:** Multi-account local demo authentication with show/hide password, one-click demo login, profile menu, and light/dark mode toggle.
+- **Accessible & Responsive:** Clean focus rings, ARIA labels/live regions, semantic controls, and mobile-friendly layouts.
 
-## React Compiler
+## Project Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```text
+src/
+├── components/
+│   ├── AuthView.jsx       # Login, signup, and demo access
+│   ├── Icons.jsx          # Minimalist inline SVG icon set
+│   ├── Navbar.jsx         # Sticky navigation, theme toggle, profile menu
+│   ├── ProgressView.jsx   # Mastery analytics, history, and reset control
+│   ├── QuizView.jsx       # Interactive quiz, review screen, shortcuts
+│   └── SubjectCard.jsx    # Subject card and shared progress bar
+├── data/
+│   └── curriculum.js      # Subjects, question bank, daily goal config
+├── utils/
+│   └── storage.js         # Safe localStorage helpers, streak & date utils
+├── App.jsx                # Root app shell and view orchestration
+├── App.css                # Component and layout styles
+└── index.css              # Design tokens and light/dark theme variables
+```
 
-## Expanding the Oxlint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+npm install
+npm run dev
+```
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Build production assets into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run Oxlint checks |
+
+## Notes
+
+Accounts and learning progress are stored locally in the browser (`localStorage`) for demo convenience — no backend server is required.
