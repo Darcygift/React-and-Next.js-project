@@ -1,53 +1,100 @@
 # StudyNest — Smart School Platform
 
-A fast, focused learning web app built with **React 19** and **Vite 8**. Practice across 8 subjects with instant feedback, keyboard shortcuts, mastery tracking, daily goals, streaks, and dark mode.
+StudyNest is a student learning web application built with **Next.js (App Router)**, **React**, **JavaScript**, and **Tailwind CSS**. It helps students read subject notes, browse national exam-style practice questions, take quizzes with automatic marking, and track their progress right in the browser using `localStorage`.
 
 ## Features
 
-- **8 Subjects & 80 Practice Questions:** Blockchain, Flutter, NoSQL, Physics, Mathematics, Science, English, and Social Studies — 10 questions each with explanations.
-- **Fresh Non-Repeating Quizzes:** Every session pulls a new shuffled set of 5 questions that avoids the ones you just answered, shuffles answer choices, and lets you swap to a **New set** / **New questions** anytime.
-- **Interactive Quiz Flow:** Progress bar, keyboard shortcuts (`1`–`4` to select, `Enter` to check/advance), instant feedback, question-by-question review, and **Retry missed** mode.
-- **Real Progress Tracking:** Persistent per-subject best scores, attempt counts, accuracy, recent session history, daily goal counter, and active day streaks saved in `localStorage`.
-- **Search, Filter & Sort:** Quickly filter subjects by category (`Technology`, `STEM`, `Humanities`), search by topic, or sort by mastery or name.
-- **Profile & Theme Controls:** Multi-account local demo authentication with show/hide password, one-click demo login, profile menu, and light/dark mode toggle.
-- **Accessible & Responsive:** Clean focus rings, ARIA labels/live regions, semantic controls, and mobile-friendly layouts.
+1. **Homepage (`/`)**: Clear overview of StudyNest, quick numbers, three steps to get started, and featured subjects.
+2. **Shared Navigation Bar & Footer**: Visible on every page with links to Home, Subjects, Practice, Quiz, Dashboard, and Login. Turns into a mobile menu on small screens.
+3. **Login & Registration (`/login`, `/register`)**: Simple forms with input validation and helpful error messages. New accounts and the active session are saved in `localStorage`.
+4. **Student Dashboard (`/dashboard`)**: Displays followed subjects, completed quiz count, average score, progress bars per subject, and full quiz results history.
+5. **Subjects & Dynamic Learning Materials (`/subjects` and `/subjects/[id]`)**: Browse 8 subjects with search and category filters. Clicking any subject opens its own dynamic route showing 3 learning material topics.
+6. **National Exam Practice Questions (`/practice`)**: Browse 80 exam-style questions (10 per subject across 8 subjects) with keyword search, subject filter, difficulty filter (`Easy`, `Medium`, `Hard`), and answer/explanation toggles.
+7. **Interactive Quiz (`/quiz`)**: Fresh set of 5 shuffled questions per session that avoids repeating your previous questions, with a **New questions** button to swap sets anytime.
+8. **Automatic Quiz Marking**: Submitting calculates `(correct / total) * 100`%, shows your percentage score, and highlights the correct answer and explanation for every question.
+9. **Progress Tracking**: Every finished quiz is saved in `localStorage` and shown on the dashboard.
+10. **Search & Filtering**: Available on both `/subjects` and `/practice`.
+11. **Responsive Design**: Styled with Tailwind CSS utilities so phone, tablet, and desktop layouts fit cleanly with no horizontal scrolling.
 
-## Project Structure
+## Extra Next.js App Router Concepts Included
+
+- **Server Components by default**: `app/page.js`, `app/subjects/page.js`, and `app/subjects/[id]/page.js` read data directly from `data/`.
+- **Client Components (`'use client'`)**: Used where state, `useEffect`, click handlers, or `localStorage` are needed (for example `Navbar`, `QuizQuestion`, `SubjectsExplorer`, login/register, dashboard, practice, and quiz pages).
+- **Dynamic route**: `app/subjects/[id]/page.js` with `generateStaticParams()`.
+- **Loading & error handling**: `loading.js` and `error.js` files at root and route levels.
+- **Route Handler API**: `app/api/subjects/route.js` returns subject counts as JSON at `GET /api/subjects`.
+
+## Technologies Used
+
+- Next.js (App Router)
+- React 19
+- Plain JavaScript
+- Tailwind CSS v4
+- Browser `localStorage`
+
+## How to Install and Run Locally
+
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/Darcygift/React-and-Next.js-project.git
+   cd React-and-Next.js-project
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+To build for production:
+```bash
+npm run build
+npm start
+```
+
+## Folder Structure
 
 ```text
-src/
+├── app/
+│   ├── api/subjects/route.js      # JSON API route handler
+│   ├── dashboard/                 # Dashboard page + loading.js
+│   ├── login/page.js              # Login form
+│   ├── practice/                  # Practice questions + loading.js
+│   ├── quiz/                      # Interactive quiz + loading.js
+│   ├── register/page.js           # Registration form
+│   ├── subjects/
+│   │   ├── [id]/                  # Dynamic subject detail + loading/error
+│   │   ├── loading.js
+│   │   └── page.js                # Subjects list with search & filters
+│   ├── error.js                   # Global error boundary
+│   ├── globals.css                # Tailwind CSS entry
+│   ├── layout.js                  # Shared Navbar + Footer layout
+│   ├── loading.js                 # Global loading fallback
+│   ├── not-found.js               # 404 page
+│   └── page.js                    # Homepage
 ├── components/
-│   ├── AuthView.jsx       # Login, signup, and demo access
-│   ├── Icons.jsx          # Minimalist inline SVG icon set
-│   ├── Navbar.jsx         # Sticky navigation, theme toggle, profile menu
-│   ├── ProgressView.jsx   # Mastery analytics, history, and reset control
-│   ├── QuizView.jsx       # Interactive quiz, review screen, shortcuts
-│   └── SubjectCard.jsx    # Subject card and shared progress bar
+│   ├── FollowButton.js            # Follow/unfollow subject button
+│   ├── Footer.js                  # Shared footer
+│   ├── Navbar.js                  # Shared responsive navbar
+│   ├── ProgressBar.js             # Reusable progress bar
+│   ├── QuizQuestion.js            # Reusable quiz question card
+│   ├── SubjectCard.js             # Reusable subject card
+│   └── SubjectsExplorer.js        # Search and category filter for subjects
 ├── data/
-│   └── curriculum.js      # Subjects, question bank, daily goal config
+│   ├── questions.js               # 80 exam-style questions (10 per subject)
+│   └── subjects.js                # 8 subjects with 3 study topics each
 ├── utils/
-│   └── storage.js         # Safe localStorage helpers, streak & date utils
-├── App.jsx                # Root app shell and view orchestration
-├── App.css                # Component and layout styles
-└── index.css              # Design tokens and light/dark theme variables
+│   └── storage.js                 # localStorage helpers & fresh quiz picker
+├── jsconfig.json
+├── next.config.mjs
+├── package.json
+└── postcss.config.mjs
 ```
 
-## Getting Started
+## Author
 
-```bash
-npm install
-npm run dev
-```
-
-## Available Scripts
-
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the Vite development server |
-| `npm run build` | Build production assets into `dist/` |
-| `npm run preview` | Preview the production build locally |
-| `npm run lint` | Run Oxlint checks |
-
-## Notes
-
-Accounts and learning progress are stored locally in the browser (`localStorage`) for demo convenience — no backend server is required.
+**Irakoze Gift Darcy**  
+GitHub: [@Darcygift](https://github.com/Darcygift)
