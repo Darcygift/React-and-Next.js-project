@@ -2,8 +2,16 @@ import { useCallback, useEffect, useState } from 'react'
 import { Icon } from './Icons.jsx'
 import { ProgressBar } from './SubjectCard.jsx'
 
-export function QuizView({ subject, questions, onComplete, onExit }) {
-  const [activeQuestions, setActiveQuestions] = useState(questions)
+export function QuizView({
+  subject,
+  initialQuestions,
+  totalBankCount,
+  onRequestNewSet,
+  onComplete,
+  onExit,
+}) {
+  const [activeQuestions, setActiveQuestions] = useState(initialQuestions)
+  const [isRetryMode, setIsRetryMode] = useState(false)
   const [questionIndex, setQuestionIndex] = useState(0)
   const [selected, setSelected] = useState('')
   const [submitted, setSubmitted] = useState(false)
@@ -42,7 +50,7 @@ export function QuizView({ subject, questions, onComplete, onExit }) {
     if (!submitted) return
     if (questionIndex === activeQuestions.length - 1) {
       setFinished(true)
-      if (!recorded && activeQuestions.length === questions.length) {
+      if (!recorded && !isRetryMode) {
         onComplete({
           subjectId: subject.id,
           subjectName: subject.name,
@@ -56,7 +64,17 @@ export function QuizView({ subject, questions, onComplete, onExit }) {
     setQuestionIndex((index) => index + 1)
     setSelected('')
     setSubmitted(false)
-  }, [submitted, questionIndex, activeQuestions.length, recorded, questions.length, onComplete, subject.id, subject.name, score])
+  }, [
+    submitted,
+    questionIndex,
+    activeQuestions.length,
+    recorded,
+    isRetryMode,
+    onComplete,
+    subject.id,
+    subject.name,
+    score,
+  ])
 
   useEffect(() => {
     if (finished || !question) return
@@ -82,8 +100,9 @@ export function QuizView({ subject, questions, onComplete, onExit }) {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [finished, question, submitted, selected, submitAnswer, nextQuestion])
 
-  function restart(subset) {
+  function resetState(subset, retryFlag) {
     setActiveQuestions(subset)
+    setIsRetryMode(retryFlag)
     setQuestionIndex(0)
     setSelected('')
     setSubmitted(false)
@@ -91,6 +110,12 @@ export function QuizView({ subject, questions, onComplete, onExit }) {
     setAnswers([])
     setFinished(false)
     setRecorded(false)
+  }
+
+  function handleNewQuestions() {
+    const excludePrompts = activeQuestions.map((q) => q.prompt)
+    const fresh = onRequestNewSet(excludePrompts)
+    resetState(fresh, false)
   }
 
   if (finished) {
@@ -105,7 +130,9 @@ export function QuizView({ subject, questions, onComplete, onExit }) {
           <div className="result-mark" style={{ background: subject.color }}>
             <Icon name={percent >= 70 ? 'trophy' : 'check'} size={30} />
           </div>
-          <p className="eyebrow">{subject.name} complete</p>
+          <p className="eyebrow">
+            {subject.name} {isRetryMode ? 'review' : 'complete'}
+          </p>
           <h1>{headline}</h1>
           <p className="result-summary">
             You answered <strong>{score}</strong> out of <strong>{activeQuestions.length}</strong>{' '}
@@ -114,13 +141,18 @@ export function QuizView({ subject, questions, onComplete, onExit }) {
 
           <div className="result-actions">
             {missed.length > 0 && (
-              <button type="button" className="secondary-button" onClick={() => restart(missed)}>
+              <button
+                type="button"
+                className="secondary-button"
+                onClick={() => resetState(missed, true)}
+              >
                 <Icon name="refresh" size={16} />
                 <span>Retry {missed.length} missed</span>
               </button>
             )}
-            <button type="button" className="primary-button" onClick={() => restart(questions)}>
-              Practice again
+            <button type="button" className="primary-button" onClick={handleNewQuestions}>
+              <Icon name="refresh" size={16} />
+              <span>New questions</span>
             </button>
             <button type="button" className="ghost-button" onClick={onExit}>
               Back to subjects
@@ -142,7 +174,9 @@ export function QuizView({ subject, questions, onComplete, onExit }) {
                 </div>
                 <p>
                   {entry.correct ? (
-                    <>Your answer: <b>{entry.selected}</b></>
+                    <>
+                      Your answer: <b>{entry.selected}</b>
+                    </>
                   ) : (
                     <>
                       Your answer: <b>{entry.selected}</b> · Correct: <b>{entry.answer}</b>
@@ -169,9 +203,27 @@ export function QuizView({ subject, questions, onComplete, onExit }) {
           <p className="eyebrow">{subject.name}</p>
           <span>
             Question {questionIndex + 1} of {activeQuestions.length}
+            {!isRetryMode && totalBankCount > activeQuestions.length
+              ? ` · Fresh set`
+              : isRetryMode
+                ? ` · Retry missed`
+                : ''}
           </span>
         </div>
-        <span className="quiz-score-pill">Score: {score}</span>
+        <div className="quiz-header-right">
+          {totalBankCount > activeQuestions.length && (
+            <button
+              type="button"
+              className="swap-button"
+              onClick={handleNewQuestions}
+              title="Swap to a different set of questions"
+            >
+              <Icon name="refresh" size={14} />
+              <span>New set</span>
+            </button>
+          )}
+          <span className="quiz-score-pill">Score: {score}</span>
+        </div>
       </section>
 
       <ProgressBar

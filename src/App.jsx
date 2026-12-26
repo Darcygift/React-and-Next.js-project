@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import './App.css'
-import { DAILY_GOAL_TARGET, QUESTION_BANK, SUBJECTS } from './data/curriculum.js'
+import { DAILY_GOAL_TARGET, QUESTION_BANK, QUIZ_SESSION_SIZE, SUBJECTS } from './data/curriculum.js'
 import {
+  clearSeenMap,
   createEmptyProgress,
   formatHeaderDate,
   formatRelativeTime,
@@ -12,6 +13,7 @@ import {
   loadProgress,
   loadTheme,
   loadUser,
+  pickFreshQuestions,
   recordQuizResult,
   saveProgress,
   saveTheme,
@@ -254,7 +256,7 @@ function SubjectListView({ progress, onStart }) {
 
 function App() {
   const [page, setPage] = useState('home')
-  const [activeSubject, setActiveSubject] = useState(null)
+  const [activeSession, setActiveSession] = useState(null)
   const [user, setUser] = useState(() => loadUser())
   const [progress, setProgress] = useState(() => loadProgress(loadUser()?.email))
   const [theme, setTheme] = useState(() => loadTheme())
@@ -268,13 +270,13 @@ function App() {
     setUser(nextUser)
     setProgress(loadProgress(nextUser.email))
     setPage('home')
-    setActiveSubject(null)
+    setActiveSession(null)
   }
 
   function handleLogout() {
     saveUser(null)
     setUser(null)
-    setActiveSubject(null)
+    setActiveSession(null)
     setPage('home')
   }
 
@@ -286,6 +288,7 @@ function App() {
   function handleResetProgress() {
     const empty = createEmptyProgress()
     saveProgress(user?.email, empty)
+    clearSeenMap(user?.email)
     setProgress(empty)
   }
 
@@ -304,12 +307,23 @@ function App() {
   }
 
   function startQuiz(subject) {
-    setActiveSubject(subject)
+    const bank = QUESTION_BANK[subject.id]
+    const initialQuestions = pickFreshQuestions(
+      user?.email,
+      subject.id,
+      bank,
+      QUIZ_SESSION_SIZE,
+    )
+    setActiveSession({
+      id: `${subject.id}-${Date.now()}`,
+      subject,
+      questions: initialQuestions,
+    })
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   function exitQuiz() {
-    setActiveSubject(null)
+    setActiveSession(null)
     setPage('subjects')
   }
 
@@ -323,16 +337,26 @@ function App() {
         onToggleTheme={toggleTheme}
         streak={getDisplayStreak(progress)}
         setPage={(nextPage) => {
-          setActiveSubject(null)
+          setActiveSession(null)
           setPage(nextPage)
         }}
       />
 
-      {activeSubject ? (
+      {activeSession ? (
         <QuizView
-          key={activeSubject.id}
-          subject={activeSubject}
-          questions={QUESTION_BANK[activeSubject.id]}
+          key={activeSession.id}
+          subject={activeSession.subject}
+          initialQuestions={activeSession.questions}
+          totalBankCount={QUESTION_BANK[activeSession.subject.id].length}
+          onRequestNewSet={(excludePrompts) =>
+            pickFreshQuestions(
+              user?.email,
+              activeSession.subject.id,
+              QUESTION_BANK[activeSession.subject.id],
+              QUIZ_SESSION_SIZE,
+              excludePrompts,
+            )
+          }
           onComplete={handleCompleteQuiz}
           onExit={exitQuiz}
         />

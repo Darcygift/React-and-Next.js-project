@@ -127,6 +127,56 @@ export const QUESTION_BANK = {
       explanation:
         'Distributing the ledger across independent nodes prevents one central party from altering records alone.',
     },
+    {
+      prompt: 'What is a private key used for in cryptocurrency wallets?',
+      choices: [
+        'Receiving public notifications',
+        'Signing transactions to prove ownership',
+        'Speeding up Wi-Fi downloads',
+        'Browsing block explorers',
+      ],
+      answer: 'Signing transactions to prove ownership',
+      explanation:
+        'A private key generates digital signatures authorizing transfers, so it must stay secret.',
+    },
+    {
+      prompt: 'In Proof of Stake, validators are typically selected based on:',
+      choices: [
+        'How much cryptocurrency they lock up as collateral',
+        'Their email provider',
+        'The color of their hardware case',
+        'How many tabs they keep open',
+      ],
+      answer: 'How much cryptocurrency they lock up as collateral',
+      explanation:
+        'Validators stake tokens to earn the right to propose and attest blocks without massive mining energy use.',
+    },
+    {
+      prompt: 'What is the very first block in a blockchain called?',
+      choices: ['Root table', 'Genesis block', 'Seed node', 'Master page'],
+      answer: 'Genesis block',
+      explanation:
+        'Block 0, known as the genesis block, has no preceding block hash.',
+    },
+    {
+      prompt: 'What does a Merkle tree help a blockchain node do efficiently?',
+      choices: [
+        'Render 3D graphics',
+        'Verify whether a transaction is included in a block',
+        'Translate website text',
+        'Host video streams',
+      ],
+      answer: 'Verify whether a transaction is included in a block',
+      explanation:
+        'Merkle proofs let light clients confirm inclusion with only a logarithmic number of hashes.',
+    },
+    {
+      prompt: 'Which term describes a transaction fee paid to execute operations on Ethereum?',
+      choices: ['Bandwidth', 'Gas', 'Latency', 'Cache'],
+      answer: 'Gas',
+      explanation:
+        'Gas measures the computational effort required to process transactions and smart contracts.',
+    },
   ],
   flutter: [
     {
@@ -173,6 +223,46 @@ export const QUESTION_BANK = {
       answer: 'Inject updated code quickly while preserving app state',
       explanation:
         'Hot Reload updates the widget tree in sub-second time without restarting the entire app.',
+    },
+    {
+      prompt: 'Which file declares dependencies, assets, and metadata in a Flutter project?',
+      choices: ['package.json', 'pubspec.yaml', 'Cargo.toml', 'settings.ini'],
+      answer: 'pubspec.yaml',
+      explanation:
+        'pubspec.yaml lists Dart packages, fonts, images, and SDK constraints for Flutter.',
+    },
+    {
+      prompt: 'Which widget overlays children on top of one another?',
+      choices: ['Row', 'ListView', 'Stack', 'Padding'],
+      answer: 'Stack',
+      explanation:
+        'Stack positions children relative to the edges of its box, commonly paired with Positioned.',
+    },
+    {
+      prompt: 'What is BuildContext in Flutter?',
+      choices: [
+        'A handle to the location of a widget in the widget tree',
+        'A JSON serialization format',
+        'An image compression algorithm',
+        'A Git commit identifier',
+      ],
+      answer: 'A handle to the location of a widget in the widget tree',
+      explanation:
+        'Widgets use BuildContext to look up ancestors like Theme, MediaQuery, and Navigator.',
+    },
+    {
+      prompt: 'Which widget lazily builds items in a potentially long scrollable list?',
+      choices: ['Column', 'ListView.builder', 'Container', 'SizedBox'],
+      answer: 'ListView.builder',
+      explanation:
+        'ListView.builder only creates visible child widgets on demand, saving memory and CPU.',
+    },
+    {
+      prompt: 'What class represents an asynchronous computation producing a single value later in Dart?',
+      choices: ['Widget', 'Future', 'Map', 'Color'],
+      answer: 'Future',
+      explanation:
+        'A Future resolves with a value or an error and works smoothly with async/await.',
     },
   ],
   nosql: [
@@ -231,6 +321,61 @@ export const QUESTION_BANK = {
       explanation:
         'Many distributed stores trade immediate strict consistency for higher availability and lower latency.',
     },
+    {
+      prompt: 'In the CAP theorem, what do the letters C, A, and P stand for?',
+      choices: [
+        'Cache, API, Protocol',
+        'Consistency, Availability, Partition tolerance',
+        'Cluster, Archive, Privacy',
+        'Columns, Arrays, Pointers',
+      ],
+      answer: 'Consistency, Availability, Partition tolerance',
+      explanation:
+        'When a network partition occurs, a distributed system must choose between consistency and availability.',
+    },
+    {
+      prompt: 'What is sharding in a distributed database?',
+      choices: [
+        'Splitting data across multiple servers by a shard key',
+        'Converting JSON files to images',
+        'Removing all indexes',
+        'Running only on one laptop',
+      ],
+      answer: 'Splitting data across multiple servers by a shard key',
+      explanation:
+        'Sharding partitions large datasets so reads and writes spread across nodes.',
+    },
+    {
+      prompt: 'Which database is a well-known wide-column NoSQL store?',
+      choices: ['Apache Cassandra', 'SQLite', 'Excel', 'Figma'],
+      answer: 'Apache Cassandra',
+      explanation:
+        'Cassandra stores rows with dynamic columns optimized for high write throughput across clusters.',
+    },
+    {
+      prompt: 'What is a major benefit of a flexible (schema-less) document model?',
+      choices: [
+        'Different documents can evolve fields without costly table migrations',
+        'Disk space becomes completely free',
+        'Queries never need indexes',
+        'Data validation is impossible',
+      ],
+      answer: 'Different documents can evolve fields without costly table migrations',
+      explanation:
+        'Flexible schemas speed up iteration when nested or varying attributes are common.',
+    },
+    {
+      prompt: 'Why do developers create indexes on frequently queried NoSQL fields?',
+      choices: [
+        'To avoid scanning the entire collection on every lookup',
+        'To increase network latency',
+        'To turn documents into PDFs',
+        'To disable replication',
+      ],
+      answer: 'To avoid scanning the entire collection on every lookup',
+      explanation:
+        'Indexes trade a small amount of write/storage overhead for dramatically faster read queries.',
+    },
   ],
   physics: [
     {
@@ -267,6 +412,46 @@ export const QUESTION_BANK = {
       answer: 'Refraction',
       explanation:
         'Refraction happens because light changes speed when entering a medium with a different refractive index.',
+    },
+    {
+      prompt: 'Ohm’s Law relates voltage (V), current (I), and resistance (R) as:',
+      choices: ['V = I × R', 'V = I ÷ R', 'R = V × I', 'I = V × R'],
+      answer: 'V = I × R',
+      explanation:
+        'Voltage across an ohmic conductor equals the current through it multiplied by its resistance.',
+    },
+    {
+      prompt: 'What distinguishes velocity from speed?',
+      choices: [
+        'Velocity includes direction',
+        'Speed is always negative',
+        'Velocity has no units',
+        'Speed measures mass',
+      ],
+      answer: 'Velocity includes direction',
+      explanation:
+        'Velocity is a vector quantity (magnitude and direction), whereas speed is a scalar.',
+    },
+    {
+      prompt: 'Which form of energy depends on an object’s motion?',
+      choices: ['Kinetic energy', 'Chemical energy', 'Nuclear energy', 'Elastic energy'],
+      answer: 'Kinetic energy',
+      explanation:
+        'Kinetic energy equals ½mv² and grows with mass and the square of speed.',
+    },
+    {
+      prompt: 'Which type of wave requires a medium such as air or water to travel?',
+      choices: ['Sound wave', 'Radio wave', 'Visible light', 'X-ray'],
+      answer: 'Sound wave',
+      explanation:
+        'Sound is a mechanical longitudinal wave; electromagnetic waves can travel through a vacuum.',
+    },
+    {
+      prompt: 'What happens to the frequency of a wave if its wavelength gets shorter at constant speed?',
+      choices: ['It increases', 'It decreases', 'It becomes zero', 'It stays unchanged'],
+      answer: 'It increases',
+      explanation:
+        'Because v = f × λ, lowering λ at constant wave speed v raises the frequency f.',
     },
   ],
   mathematics: [
@@ -305,6 +490,41 @@ export const QUESTION_BANK = {
       explanation:
         '10% of 200 is 20 and 5% is 10, so 15% equals 30.',
     },
+    {
+      prompt: 'What is the area of a rectangle with length 9 cm and width 4 cm?',
+      choices: ['13 cm²', '26 cm²', '36 cm²', '40 cm²'],
+      answer: '36 cm²',
+      explanation:
+        'Area of a rectangle equals length × width: 9 × 4 = 36 cm².',
+    },
+    {
+      prompt: 'Which value equals √144?',
+      choices: ['10', '11', '12', '14'],
+      answer: '12',
+      explanation:
+        'Because 12 × 12 = 144, the principal square root of 144 is 12.',
+    },
+    {
+      prompt: 'In y = 3x − 2, what is the slope of the line?',
+      choices: ['-2', '2', '3', '5'],
+      answer: '3',
+      explanation:
+        'In slope-intercept form y = mx + b, m represents the slope (3).',
+    },
+    {
+      prompt: 'What is the median of the set {3, 7, 9, 12, 20}?',
+      choices: ['7', '9', '10.2', '12'],
+      answer: '9',
+      explanation:
+        'The data is already sorted in order, so the middle value is 9.',
+    },
+    {
+      prompt: 'What is the Pythagorean theorem for a right triangle with legs a, b and hypotenuse c?',
+      choices: ['a + b = c', 'a² + b² = c²', '2a + 2b = c', 'a² − b² = c²'],
+      answer: 'a² + b² = c²',
+      explanation:
+        'The sum of the squares of the two legs equals the square of the hypotenuse.',
+    },
   ],
   science: [
     {
@@ -341,6 +561,41 @@ export const QUESTION_BANK = {
       answer: '100°C',
       explanation:
         'Water boils at 100°C (212°F) at sea level.',
+    },
+    {
+      prompt: 'What is the pH of a neutral aqueous solution at 25°C?',
+      choices: ['0', '5', '7', '14'],
+      answer: '7',
+      explanation:
+        'Below 7 is acidic, above 7 is basic (alkaline), and 7 is neutral.',
+    },
+    {
+      prompt: 'Which organ pumps oxygenated blood throughout the human body?',
+      choices: ['Lungs', 'Heart', 'Liver', 'Kidneys'],
+      answer: 'Heart',
+      explanation:
+        'The heart acts as a muscular pump driving circulation through arteries and veins.',
+    },
+    {
+      prompt: 'Which subatomic particle carries a negative electrical charge?',
+      choices: ['Proton', 'Neutron', 'Electron', 'Photon'],
+      answer: 'Electron',
+      explanation:
+        'Electrons orbit the nucleus and carry a −1 elementary charge.',
+    },
+    {
+      prompt: 'What process changes liquid water into water vapor?',
+      choices: ['Condensation', 'Evaporation', 'Freezing', 'Deposition'],
+      answer: 'Evaporation',
+      explanation:
+        'Evaporation occurs when surface molecules gain enough energy to escape into the gas phase.',
+    },
+    {
+      prompt: 'Which planet in our solar system is known as the Red Planet?',
+      choices: ['Venus', 'Mars', 'Jupiter', 'Saturn'],
+      answer: 'Mars',
+      explanation:
+        'Iron oxide (rust) dust on the Martian surface gives it its reddish appearance.',
     },
   ],
   english: [
@@ -384,6 +639,41 @@ export const QUESTION_BANK = {
       explanation:
         '“Quickly” modifies the verb “solved,” describing how the action happened.',
     },
+    {
+      prompt: 'Which word is an antonym for “transparent”?',
+      choices: ['Clear', 'Opaque', 'Fragile', 'Simple'],
+      answer: 'Opaque',
+      explanation:
+        'Transparent lets light pass through clearly, while opaque blocks light.',
+    },
+    {
+      prompt: 'Which literary device compares two unlike things using “like” or “as”?',
+      choices: ['Metaphor', 'Simile', 'Alliteration', 'Irony'],
+      answer: 'Simile',
+      explanation:
+        'A simile makes an explicit comparison using “like” or “as” (e.g., “as fast as wind”).',
+    },
+    {
+      prompt: 'Choose the correctly spelled word.',
+      choices: ['Definately', 'Definitely', 'Definatly', 'Definetely'],
+      answer: 'Definitely',
+      explanation:
+        '“Definitely” comes from “finite” — keeping the “i” makes it easy to remember.',
+    },
+    {
+      prompt: 'In “The students celebrated their victory,” what kind of word is “their”?',
+      choices: ['Possessive determiner', 'Action verb', 'Preposition', 'Interjection'],
+      answer: 'Possessive determiner',
+      explanation:
+        '“Their” shows ownership over “victory,” referring back to “The students.”',
+    },
+    {
+      prompt: 'What is the plural form of “analysis”?',
+      choices: ['Analysises', 'Analyses', 'Analysi', 'Analys'],
+      answer: 'Analyses',
+      explanation:
+        'Words ending in -is from Greek typically change to -es in the plural (axis → axes, analysis → analyses).',
+    },
   ],
   social: [
     {
@@ -426,7 +716,58 @@ export const QUESTION_BANK = {
       explanation:
         'A legend decodes the symbols, shading, and line styles used on a map.',
     },
+    {
+      prompt: 'Which ocean is the largest and deepest on Earth?',
+      choices: ['Atlantic Ocean', 'Indian Ocean', 'Pacific Ocean', 'Arctic Ocean'],
+      answer: 'Pacific Ocean',
+      explanation:
+        'The Pacific Ocean covers roughly a third of Earth’s surface and contains the Mariana Trench.',
+    },
+    {
+      prompt: 'What does GDP measure in economics?',
+      choices: [
+        'Total value of goods and services produced within a country',
+        'Average daily rainfall',
+        'Total length of national highways',
+        'Number of languages spoken',
+      ],
+      answer: 'Total value of goods and services produced within a country',
+      explanation:
+        'Gross Domestic Product tracks the monetary value of final goods and services over a period.',
+    },
+    {
+      prompt: 'Which ancient civilization built the pyramids at Giza?',
+      choices: ['Ancient Greece', 'Ancient Egypt', 'Mesopotamia', 'Roman Empire'],
+      answer: 'Ancient Egypt',
+      explanation:
+        'The Great Pyramid and neighboring pyramids at Giza were built as royal tombs in Egypt’s Old Kingdom.',
+    },
+    {
+      prompt: 'What is the purpose of a constitution in a country?',
+      choices: [
+        'Setting the fundamental laws and structure of government',
+        'Printing daily weather forecasts',
+        'Designing school uniforms',
+        'Managing sports league schedules',
+      ],
+      answer: 'Setting the fundamental laws and structure of government',
+      explanation:
+        'A constitution outlines citizens’ rights and defines how branches of government share power.',
+    },
+    {
+      prompt: 'What causes the four seasons on Earth?',
+      choices: [
+        'The tilt of Earth’s axis as it orbits the Sun',
+        'Clouds blocking sunlight each month',
+        'Changes in ocean salt levels',
+        'The Moon’s gravity pulling air',
+      ],
+      answer: 'The tilt of Earth’s axis as it orbits the Sun',
+      explanation:
+        'Earth’s ~23.5° axial tilt changes the angle and duration of sunlight reaching each hemisphere.',
+    },
   ],
 }
 
+export const QUIZ_SESSION_SIZE = 5
 export const DAILY_GOAL_TARGET = 3

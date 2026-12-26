@@ -843,8 +843,34 @@
   cursor: pointer;
 }
 
-.quiz-score-pill {
+.quiz-header-right {
   justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swap-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 5px 11px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.swap-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.quiz-score-pill {
   padding: 5px 12px;
   border-radius: 99px;
   background: var(--accent-soft);
@@ -1344,5 +1370,15 @@
   .feedback {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .quiz-header {
+    grid-template-columns: auto 1fr;
+    text-align: left;
+  }
+
+  .quiz-header-right {
+    grid-column: 1 / -1;
+    justify-self: start;
   }
 }

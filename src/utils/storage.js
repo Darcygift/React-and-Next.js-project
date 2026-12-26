@@ -3,6 +3,7 @@ const KEYS = {
   accounts: 'studynest-accounts',
   legacyAccount: 'studynest-account',
   progress: 'studynest-progress',
+  seen: 'studynest-seen',
   theme: 'studynest-theme',
 }
 
@@ -41,6 +42,78 @@ export function loadAccounts() {
 
 export function saveAccounts(accounts) {
   localStorage.setItem(KEYS.accounts, JSON.stringify(accounts))
+}
+
+export function shuffleArray(items) {
+  const copy = [...items]
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[copy[i], copy[j]] = [copy[j], copy[i]]
+  }
+  return copy
+}
+
+function seenKey(email) {
+  return email ? `${KEYS.seen}:${email.toLowerCase()}` : KEYS.seen
+}
+
+export function loadSeenMap(email) {
+  const saved = safeParse(localStorage.getItem(seenKey(email)), {})
+  return saved && typeof saved === 'object' ? saved : {}
+}
+
+export function saveSeenMap(email, map) {
+  localStorage.setItem(seenKey(email), JSON.stringify(map))
+}
+
+/**
+ * Picks a fresh set of questions avoiding the ones seen in previous sessions.
+ * Once all questions have been seen, cycles back starting with questions NOT in `excludePrompts`.
+ * Also shuffles each question's answer choices so option positions vary.
+ */
+export function pickFreshQuestions(email, subjectId, bank, count = 5, excludePrompts = []) {
+  if (!Array.isArray(bank) || bank.length === 0) return []
+  const targetCount = Math.min(count, bank.length)
+  const seenMap = loadSeenMap(email)
+  const prevSeen = Array.isArray(seenMap[subjectId]) ? seenMap[subjectId] : []
+  const seenSet = new Set(prevSeen)
+  const excludeSet = new Set(excludePrompts)
+
+  // Prefer questions never seen yet in the current cycle (and not in current/previous excluded set)
+  const unseen = shuffleArray(bank.filter((q) => !seenSet.has(q.prompt) && !excludeSet.has(q.prompt)))
+
+  let chosen = unseen.slice(0, targetCount)
+  let nextSeenBase = prevSeen
+
+  if (chosen.length < targetCount) {
+    // We ran out of unseen questions in this cycle — recycle, avoiding excluded prompts first
+    const chosenPrompts = new Set(chosen.map((q) => q.prompt))
+    const recycleFresh = shuffleArray(
+      bank.filter((q) => !chosenPrompts.has(q.prompt) && !excludeSet.has(q.prompt)),
+    )
+    const remaining = targetCount - chosen.length
+    chosen = [...chosen, ...recycleFresh.slice(0, remaining)]
+
+    // Fallback only if the bank itself is smaller than count + excluded
+    if (chosen.length < targetCount) {
+      const stillChosen = new Set(chosen.map((q) => q.prompt))
+      const fallback = shuffleArray(bank.filter((q) => !stillChosen.has(q.prompt)))
+      chosen = [...chosen, ...fallback.slice(0, targetCount - chosen.length)]
+    }
+    nextSeenBase = []
+  }
+
+  const nextSeen = Array.from(new Set([...nextSeenBase, ...chosen.map((q) => q.prompt)]))
+  saveSeenMap(email, { ...seenMap, [subjectId]: nextSeen })
+
+  return chosen.map((q) => ({
+    ...q,
+    choices: shuffleArray(q.choices),
+  }))
+}
+
+export function clearSeenMap(email) {
+  localStorage.removeItem(seenKey(email))
 }
 
 export function getDateKey(date = new Date()) {

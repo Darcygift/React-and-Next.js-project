@@ -4,7 +4,8 @@ A fast, focused learning web app built with **React 19** and **Vite 8**. Practic
 
 ## Features
 
-- **8 Subjects & 40 Practice Questions:** Blockchain, Flutter, NoSQL, Physics, Mathematics, Science, English, and Social Studies — 5 questions each with explanations.
+- **8 Subjects & 80 Practice Questions:** Blockchain, Flutter, NoSQL, Physics, Mathematics, Science, English, and Social Studies — 10 questions each with explanations.
+- **Fresh Non-Repeating Quizzes:** Every session pulls a new shuffled set of 5 questions that avoids the ones you just answered, shuffles answer choices, and lets you swap to a **New set** / **New questions** anytime.
 - **Interactive Quiz Flow:** Progress bar, keyboard shortcuts (`1`–`4` to select, `Enter` to check/advance), instant feedback, question-by-question review, and **Retry missed** mode.
 - **Real Progress Tracking:** Persistent per-subject best scores, attempt counts, accuracy, recent session history, daily goal counter, and active day streaks saved in `localStorage`.
 - **Search, Filter & Sort:** Quickly filter subjects by category (`Technology`, `STEM`, `Humanities`), search by topic, or sort by mastery or name.

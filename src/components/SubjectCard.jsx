@@ -38,7 +38,7 @@ export function SubjectCard({ subject, stats, questionCount, onStart }) {
       <p>{subject.detail}</p>
 
       <div className="subject-meta">
-        <span>{questionCount} questions</span>
+        <span>{Math.min(5, questionCount)} / quiz · {questionCount} total</span>
         <span>{attempts === 0 ? 'Ready' : `${attempts} ${attempts === 1 ? 'session' : 'sessions'}`}</span>
       </div>
 
