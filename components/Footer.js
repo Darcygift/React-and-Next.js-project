@@ -12,7 +12,7 @@ export default function Footer() {
           <span className="font-semibold text-slate-900">StudyNest</span> — Built by Irakoze Gift
           Darcy ({year})
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-4">
+        <nav className="flex flex-wrap items-center justify-center gap-4" aria-label="Footer navigation">
           <Link href="/subjects" className="hover:text-indigo-600">
             Subjects
           </Link>
@@ -25,7 +25,7 @@ export default function Footer() {
           <Link href="/dashboard" className="hover:text-indigo-600">
             Dashboard
           </Link>
-        </div>
+        </nav>
       </div>
     </footer>
   )

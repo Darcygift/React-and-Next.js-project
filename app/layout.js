@@ -7,6 +7,9 @@ export const metadata = {
   title: 'StudyNest — Smart School Platform',
   description:
     'A student learning platform built with Next.js App Router and Tailwind CSS for subjects, exam practice, quizzes, and progress tracking.',
+  icons: {
+    icon: '/favicon.svg',
+  },
 }
 
 // Shared root layout: wraps every page with Navbar and Footer

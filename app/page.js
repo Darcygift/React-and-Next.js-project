@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import SubjectCard from '@/components/SubjectCard'
 import { subjects } from '@/data/subjects'
 import { getQuestionsBySubject } from '@/data/questions'
@@ -28,37 +29,57 @@ export default function HomePage() {
   return (
     <div className="space-y-12">
       {/* Hero section */}
-      <section className="rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-600 px-6 py-12 text-white shadow-lg sm:px-10 sm:py-16">
-        <p className="text-xs font-bold uppercase tracking-widest text-indigo-100">
-          Smart School Learning Platform
-        </p>
-        <h1 className="mt-3 max-w-2xl text-3xl font-extrabold leading-tight sm:text-5xl">
-          Learn, practice, and prepare for exams with StudyNest
-        </h1>
-        <p className="mt-4 max-w-xl text-base text-indigo-100 sm:text-lg">
-          Study clear notes across 8 subjects, browse 80 national exam-style questions, take
-          interactive quizzes, and see your scores grow on your dashboard.
-        </p>
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-lg">
+        <div className="grid items-center lg:grid-cols-[1.05fr_.95fr]">
+          <div className="px-6 py-12 sm:px-10 sm:py-16">
+            <p className="text-xs font-bold uppercase tracking-widest text-indigo-100">
+              Smart School Learning Platform
+            </p>
+            <h1 className="mt-3 max-w-2xl text-3xl font-extrabold leading-tight sm:text-5xl">
+              Learn, practice, and prepare for exams with StudyNest
+            </h1>
+            <p className="mt-4 max-w-xl text-base text-indigo-100 sm:text-lg">
+              Study clear notes across 8 subjects, browse 80 national exam-style questions, take
+              interactive quizzes, and see your scores grow on your dashboard.
+            </p>
 
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link
-            href="/subjects"
-            className="rounded-xl bg-white px-5 py-3 text-sm font-bold text-indigo-700 shadow hover:bg-indigo-50"
-          >
-            Browse subjects
-          </Link>
-          <Link
-            href="/quiz"
-            className="rounded-xl border border-white/40 bg-white/10 px-5 py-3 text-sm font-bold text-white hover:bg-white/20"
-          >
-            Start a quiz
-          </Link>
-          <Link
-            href="/register"
-            className="rounded-xl px-5 py-3 text-sm font-semibold text-indigo-100 underline-offset-4 hover:underline"
-          >
-            Create free account
-          </Link>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/subjects"
+                className="rounded-xl bg-white px-5 py-3 text-sm font-bold text-indigo-700 shadow hover:bg-indigo-50"
+              >
+                Browse subjects
+              </Link>
+              <Link
+                href="/quiz"
+                className="rounded-xl border border-white/40 bg-white/10 px-5 py-3 text-sm font-bold text-white hover:bg-white/20"
+              >
+                Start a quiz
+              </Link>
+              <Link
+                href="/register"
+                className="rounded-xl px-5 py-3 text-sm font-semibold text-indigo-100 underline-offset-4 hover:underline"
+              >
+                Create free account
+              </Link>
+            </div>
+          </div>
+
+          <div className="relative h-72 lg:h-full lg:min-h-[430px]">
+            <Image
+              src="/images/study-nest-hero.jpg"
+              alt="Students learning together in a library"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-indigo-600/30 via-transparent to-transparent lg:from-indigo-600/20" />
+            <div className="absolute bottom-5 right-5 rounded-2xl border border-white/30 bg-white/95 px-4 py-3 text-slate-900 shadow-xl backdrop-blur">
+              <p className="text-xs font-semibold text-indigo-600">Learning activity</p>
+              <p className="mt-0.5 text-lg font-extrabold">24 study topics</p>
+            </div>
+          </div>
         </div>
       </section>
 

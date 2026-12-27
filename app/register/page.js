@@ -59,6 +59,7 @@ export default function RegisterPage() {
           <input
             id="reg-name"
             type="text"
+            autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Irakoze Gift Darcy"
@@ -73,6 +74,7 @@ export default function RegisterPage() {
           <input
             id="reg-email"
             type="email"
+            autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="darcy@example.com"
@@ -87,6 +89,7 @@ export default function RegisterPage() {
           <input
             id="reg-password"
             type="password"
+            autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="At least 6 characters"

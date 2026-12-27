@@ -57,6 +57,20 @@ npm run build
 npm start
 ```
 
+## Deploy to GitHub and Vercel
+
+The GitHub repository contains the source code. To publish updates:
+
+```bash
+git add .
+git commit -m "Improve StudyNest for production"
+git push origin main
+```
+
+For the fastest public deployment, import this GitHub repository into [Vercel](https://vercel.com/new),
+choose the repository, and use the detected Next.js settings. Vercel will build the project and provide
+a public HTTPS URL. Every push to `main` can then deploy automatically.
+
 ## Folder Structure
 
 ```text
