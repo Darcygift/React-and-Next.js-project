@@ -25,6 +25,15 @@ export default function Footer() {
           <Link href="/dashboard" className="hover:text-indigo-600">
             Dashboard
           </Link>
+          <Link href="/#about-us" className="hover:text-indigo-600">
+            About us
+          </Link>
+          <Link href="/#contact" className="hover:text-indigo-600">
+            Contact
+          </Link>
+          <Link href="/#help" className="hover:text-indigo-600">
+            Help
+          </Link>
         </nav>
       </div>
     </footer>

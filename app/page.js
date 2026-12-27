@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import SubjectCard from '@/components/SubjectCard'
+import HomeAccountAction from '@/components/HomeAccountAction'
 import { subjects } from '@/data/subjects'
 import { getQuestionsBySubject } from '@/data/questions'
 
@@ -56,12 +57,7 @@ export default function HomePage() {
               >
                 Start a quiz
               </Link>
-              <Link
-                href="/register"
-                className="rounded-xl px-5 py-3 text-sm font-semibold text-indigo-100 underline-offset-4 hover:underline"
-              >
-                Create free account
-              </Link>
+              <HomeAccountAction />
             </div>
           </div>
 
@@ -145,6 +141,59 @@ export default function HomePage() {
             />
           ))}
         </div>
+      </section>
+
+      {/* About, contact, and help */}
+      <section className="grid gap-4 border-t border-slate-200 pt-10 md:grid-cols-3">
+        <article id="about-us" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <p className="text-xs font-bold uppercase tracking-wider text-indigo-600">About us</p>
+          <h2 className="mt-2 text-xl font-bold text-slate-900">Built for easier learning</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-600">
+            StudyNest is created by Irakoze Gift Darcy as a simple learning platform for subjects,
+            exam practice, quizzes, and personal progress tracking.
+          </p>
+        </article>
+
+        <article id="contact" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <p className="text-xs font-bold uppercase tracking-wider text-indigo-600">Contact</p>
+          <h2 className="mt-2 text-xl font-bold text-slate-900">Get in touch</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-600">
+            View projects or connect with the creator on GitHub.
+          </p>
+          <a
+            href="https://github.com/Darcygift"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+          >
+            github.com/Darcygift
+          </a>
+        </article>
+
+        <article id="help" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <p className="text-xs font-bold uppercase tracking-wider text-indigo-600">Help</p>
+          <h2 className="mt-2 text-xl font-bold text-slate-900">Need help starting?</h2>
+          <ul className="mt-3 space-y-2 text-sm text-slate-600">
+            <li>
+              <Link href="/subjects" className="font-semibold text-indigo-600 hover:underline">
+                Choose a subject
+              </Link>
+              {' '}and open its study topics.
+            </li>
+            <li>
+              <Link href="/practice" className="font-semibold text-indigo-600 hover:underline">
+                Browse practice
+              </Link>
+              {' '}before taking a quiz.
+            </li>
+            <li>
+              <Link href="/dashboard" className="font-semibold text-indigo-600 hover:underline">
+                Open your dashboard
+              </Link>
+              {' '}to view quiz progress.
+            </li>
+          </ul>
+        </article>
       </section>
     </div>
   )
